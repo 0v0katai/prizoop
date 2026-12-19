@@ -37,7 +37,14 @@ FetchContent_Declare(ptune2_simple
   GIT_REPOSITORY https://github.com/0v0katai/ptune2_simple
   GIT_TAG master
   SOURCE_DIR "${CMAKE_CURRENT_BINARY_DIR}/_deps/ptune2_simple")
-FetchContent_MakeAvailable(zx7 calctype snd scope_timer ptune2_simple)
+
+set(ENABLE_SYSCALL_YAML
+  "${CMAKE_CURRENT_SOURCE_DIR}/enable_syscall.yaml"
+  CACHE FILEPATH "" FORCE)
+FetchContent_Declare(libsyscall
+  GIT_REPOSITORY https://github.com/0v0katai/libsyscall
+  GIT_TAG main)
+FetchContent_MakeAvailable(zx7 calctype snd scope_timer ptune2_simple libsyscall)
 
 add_executable(prizoop ${SOURCES})
 
@@ -49,14 +56,13 @@ target_compile_options(prizoop PRIVATE
     -fno-use-cxa-get-exception-ptr>)
 
 target_link_options(prizoop PRIVATE
-  -L "${CMAKE_CURRENT_SOURCE_DIR}"
   -T "${CMAKE_CURRENT_SOURCE_DIR}/prizm.ld"
   -Wl,-Map=map -Wl,-print-memory-usage
   -Wl,-gc-sections)
 
 target_link_libraries(prizoop PRIVATE
   zx7 calctype snd scope_timer ptune2_simple
-  -lsyscall-${PLATFORM} -lc -lgcc)
+  syscall-${PLATFORM} -lc -lgcc)
 
 if("${FXSDK_PLATFORM_LONG}" STREQUAL fxCG50)
   if("${PLATFORM}" STREQUAL cw)

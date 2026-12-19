@@ -1,0 +1,46 @@
+better_getkey: false
+
+enable_syscall:
+  - Bdisp_AreaClr
+  - Bdisp_DDRegisterSelect
+  - Bdisp_DefineDMARange
+  - Bdisp_EnableColor
+  - Bdisp_Fill_VRAM
+  - Bdisp_PutDisp_DD
+  - Bdisp_WriteDDRegister3_bit7
+  - Bfile_CloseFile_OS
+  - Bfile_CreateEntry_OS
+  - Bfile_DeleteEntry
+  - Bfile_FindClose
+  - Bfile_FindFirst
+  - Bfile_FindNext
+  - Bfile_GetBlockAddress
+  - Bfile_GetFileSize_OS
+  - Bfile_NameToStr_ncpy
+  - Bfile_OpenFile_OS
+  - Bfile_ReadFile_OS
+  - Bfile_StrToName_ncpy
+  - Bfile_TellFile_OS
+  - Bfile_WriteFile_OS
+  - CMT_Delay_micros
+  - DrawFrame
+  - EnableStatusArea
+  - GetVRAMAddress
+  - LoadVRAM_1
+  - MCS_CreateDirectory
+  - MCS_WriteItem
+  - MCSGetData1
+  - MCSGetDlen2
+  - OS_InnerWait_ms
+  - PrintMini
+  - RTC_GetTicks
+  - SaveVRAM_1
+  - Serial_Close
+  - Serial_Open
+  - Serial_PollTX
+  - Serial_Write
+  - SetQuitHandler
+  - sys_free
+  - sys_GetKey
+  - sys_malloc
+  - sys_realloc
